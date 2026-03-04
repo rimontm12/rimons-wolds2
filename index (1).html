@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rimons Wolds - Media Website</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6f9}
+header{background:#111;color:#fff;padding:20px;text-align:center;font-size:26px;font-weight:bold}
+nav{background:#222;padding:10px;text-align:center;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+nav button{padding:8px 12px;background:#111;color:#fff;border:none;border-radius:5px;cursor:pointer}
+nav button:hover{background:#333}
+.container{padding:20px;max-width:1200px;margin:auto}
+.hero{background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;padding:60px 20px;text-align:center;border-radius:10px;margin-bottom:30px}
+.hero h1{margin:0;font-size:36px}
+.hero p{font-size:18px;margin-top:10px}
+.tabs{margin-bottom:20px;text-align:center}
+.tabs button{margin:5px}
+.section{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{background:#fff;padding:20px;border-radius:10px;box-shadow:0 5px 15px rgba(0,0,0,.1)}
+.card img{width:100%;height:150px;object-fit:cover;border-radius:8px}
+button{padding:8px 12px;background:#111;color:#fff;border:none;border-radius:5px;cursor:pointer}
+button:hover{background:#333}
+.admin{margin-top:40px;background:#fff;padding:20px;border-radius:10px}
+input,textarea,select{width:100%;padding:8px;margin:5px 0;border-radius:5px;border:1px solid #ccc}
+footer{background:#111;color:#fff;text-align:center;padding:20px;margin-top:40px}
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);justify-content:center;align-items:center}
+.modal-content{background:#fff;padding:20px;border-radius:10px;width:90%;max-width:600px}
+.close{float:right;cursor:pointer;color:red;font-weight:bold}
+.newsletter input{width:auto;display:inline-block}
+</style>
+</head>
+
+<body>
+
+<header>📰 Rimons Wolds</header>
+
+<nav>
+<button onclick="showCategory('All')">All</button>
+<button onclick="showCategory('News')">News</button>
+<button onclick="showCategory('Technology')">Technology</button>
+<button onclick="showCategory('Business')">Business</button>
+<button onclick="showCategory('Lifestyle')">Lifestyle</button>
+</nav>
+
+<div class="container">
+
+<div class="hero">
+<h1>Welcome to Rimons Wolds</h1>
+<p>Latest News, Articles, Videos, and More</p>
+</div>
+
+<!-- Media Sections -->
+<div class="section" id="mediaSection"></div>
+
+<!-- Admin Add Content -->
+<div class="admin">
+<h3>Admin Panel (Add Content)</h3>
+<input type="text" id="title" placeholder="Title">
+<select id="category">
+<option>News</option>
+<option>Technology</option>
+<option>Business</option>
+<option>Lifestyle</option>
+</select>
+<textarea id="content" placeholder="Content / Description"></textarea>
+<input type="text" id="image" placeholder="Image URL">
+<button onclick="addContent()">Add Content</button>
+</div>
+
+<!-- Newsletter -->
+<div class="newsletter">
+<h3>Subscribe Newsletter</h3>
+<input type="email" placeholder="Your email"><button onclick="subscribe()">Subscribe</button>
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 Rimons Wolds | All Rights Reserved</p>
+<p>Follow us: 
+<a href="#" style="color:white">Facebook</a> | 
+<a href="#" style="color:white">Twitter</a> | 
+<a href="#" style="color:white">Instagram</a>
+</p>
+</footer>
+
+<!-- Modal -->
+<div class="modal" id="modal">
+<div class="modal-content">
+<span class="close" onclick="closeModal()">X</span>
+<h2 id="modalTitle"></h2>
+<p id="modalCategory"></p>
+<p id="modalContent"></p>
+<img id="modalImage" style="width:100%;margin-top:10px;border-radius:8px">
+</div>
+</div>
+
+<script>
+let media=[
+{title:"Breaking News: Market Up",category:"News",content:"Stock market rises today...",image:"https://via.placeholder.com/300x150"},
+{title:"AI Tech Trends",category:"Technology",content:"Artificial Intelligence is evolving...",image:"https://via.placeholder.com/300x150"},
+{title:"Business Growth Tips",category:"Business",content:"Learn to scale your startup...",image:"https://via.placeholder.com/300x150"}
+];
+
+function loadMedia(cat="All"){
+let section=document.getElementById("mediaSection");
+section.innerHTML="";
+media.forEach((m,i)=>{
+if(cat==="All" || m.category===cat){
+section.innerHTML+=`
+<div class="card">
+<img src="${m.image}" alt="">
+<h3>${m.title}</h3>
+<p>${m.content.substring(0,80)}...</p>
+<button onclick="readMore(${i})">Read More</button>
+</div>`;
+}
+});
+}
+
+function showCategory(cat){
+loadMedia(cat);
+}
+
+function addContent(){
+let t=document.getElementById("title").value;
+let c=document.getElementById("category").value;
+let con=document.getElementById("content").value;
+let img=document.getElementById("image").value || "https://via.placeholder.com/300x150";
+if(t && con){
+media.push({title:t,category:c,content:con,image:img});
+loadMedia();
+alert("Content Added!");
+}
+}
+
+function readMore(i){
+document.getElementById("modal").style.display="flex";
+document.getElementById("modalTitle").innerText=media[i].title;
+document.getElementById("modalCategory").innerText="Category: "+media[i].category;
+document.getElementById("modalContent").innerText=media[i].content;
+document.getElementById("modalImage").src=media[i].image;
+}
+
+function closeModal(){
+document.getElementById("modal").style.display="none";
+}
+
+function subscribe(){
+alert("Subscribed Successfully!");
+}
+
+loadMedia();
+</script>
+
+</body>
+</html>
